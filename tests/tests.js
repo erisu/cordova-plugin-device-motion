@@ -19,6 +19,8 @@
  *
  */
 
+const isIOSSimulator = window.cordova.platformId === 'ios' && window.cordova.isSimulator;
+
 exports.defineAutoTests = function () {
     describe('Accelerometer (navigator.accelerometer)', function () {
         const fail = function (done) {
@@ -39,6 +41,10 @@ exports.defineAutoTests = function () {
         });
 
         describe('getCurrentAcceleration', function () {
+            if (isIOSSimulator) {
+                pending();
+            }
+
             it('accelerometer.spec.2 should exist', function () {
                 expect(typeof navigator.accelerometer.getCurrentAcceleration).toBeDefined();
                 expect(typeof navigator.accelerometer.getCurrentAcceleration === 'function').toBe(true);
@@ -99,6 +105,10 @@ exports.defineAutoTests = function () {
         });
 
         describe('watchAcceleration', function () {
+            if (isIOSSimulator) {
+                pending();
+            }
+
             let id;
 
             afterEach(function (done) {
@@ -176,6 +186,10 @@ exports.defineAutoTests = function () {
         });
 
         describe('clearWatch', function () {
+            if (isIOSSimulator) {
+                pending();
+            }
+
             let id;
 
             it('accelerometer.spec.10 should exist', function () {
